@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/openproject-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/openproject-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/openproject-steps) · [GitHub](https://github.com/webship/openproject-steps) · [Issues](https://github.com/webship/openproject-steps/issues) · [Releases](https://github.com/webship/openproject-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/openproject-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing OpenProject, the open-source project management software, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a project's work goes through:
@@ -122,6 +126,16 @@ npx cucumber-js tests/features/work-packages.feature # one feature
 CUCUMBER_TAGS=@backlogs npx cucumber-js              # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/openproject-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-openproject`](https://webship.co/docs/webship-workspace/1.0.x/plugins/openproject) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-openproject#install).
+
 ## Steps
 
 ### Projects
@@ -192,6 +206,19 @@ own step only.
   `cmd-tools-openproject-cli.sh <site> --tidy` removes them, or delete them as the managing account.
 - A refusal the site answers with an error status (a wrong password, a project an account may not open) makes the
   browser log a failed request: give those scenarios `@js-off`.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of OpenProject (the build makes them with its own tools).
+
+| User | Role in OpenProject | What they can do |
+| --- | --- | --- |
+| `owner` | Project admin | Project settings, members, everything |
+| `member` | Member | Creates and edits work packages |
+| `reader` | Reader | Reads only |
+| `stranger` | (Non member) | Public projects only |
+
+Roles as OpenProject documents them: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
 
 ## Test users
 
